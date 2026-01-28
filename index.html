@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+
+        .main {
+            height: 100px;
+            width: auto;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            /* overflow: hidden; */
+            scroll-behavior: inherit;
+
+        }
+
+        .options {
+            display: flex;
+            position: absolute;
+            top: 80px;
+            right: 0;
+            background-color: rgb(166, 225, 255);
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0px;
+            padding: 5px 10px;
+            margin-right: 5px;
+            width: 200px;
+            /* overflow: hidden; */
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .hamburger {
+
+            width: max-content;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            cursor: pointer;
+            padding-right: 5px;
+        }
+
+        .line {
+            height: 5px;
+            width: 50px;
+            background-color: #000;
+        }
+
+
+        .top,
+        .bottom {
+            transition: all .3s ease;
+        }
+
+        .hamburger.open .top {
+            transform: rotate(45deg) translate(10px, 12px);
+        }
+
+        .hamburger.open .middle {
+            visibility: hidden;
+        }
+
+        .hamburger.open .bottom {
+            transform: rotate(-45deg) translate(10px, -12px);
+        }
+
+        .options.show {
+            display: flex;
+            /* overflow: hidden; */
+            width: 200px;
+            transform: translateX(0);
+            pointer-events: auto;
+            opacity: 1;
+
+
+        }
+
+        .value {
+            width: 100%;
+            height: 50px;
+            padding: 10px 10px;
+            text-align: center;
+        }
+
+        .value:hover {
+            background-color: rgb(103, 204, 244);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="main">
+        <div class="logo fs-3 p-4 text-primary-emphasis">KICT</div>
+        <div class="options">
+            <div class="value home">HOME</div>
+            <div class="value about">ABOUT</div>
+            <div class="value contact">CONTACT</div>
+            <div class="value blog">BLOG</div>
+        </div>
+        <div class="hamburger">
+            <div class="line top"></div>
+            <div class="line middle"></div>
+            <div class="line bottom"></div>
+        </div>
+
+    </div>
+
+    <script>
+        let menu = document.querySelector(".hamburger")
+        let options = document.querySelector(".options")
+
+        menu.addEventListener('click', () => {
+            menu.classList.toggle("open");
+            options.classList.toggle("show");
+
+        })
+    </script>
+
+</body>
+
+</html>
